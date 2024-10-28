@@ -1,7 +1,7 @@
 from django.db import models
 from django.db.models import JSONField
 
-from .core import forms
+from server.core import forms
 
 
 class ValidEmptyJSONField(JSONField):

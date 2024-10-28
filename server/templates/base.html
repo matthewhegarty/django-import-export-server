@@ -1,0 +1,29 @@
+{% load django_htmx static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="{% static '/icons/favicon.ico' %}">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {# <!-- icons for later --> #}
+  {# <link href="//code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css" rel="stylesheet" type="text/css"> #}
+  {# <!-- fonts --> #}
+  {# <link href="//fonts.googleapis.com/css?family=Titillium+Web:700|Source+Serif+Pro:400,700|Merriweather+Sans:400,700|Source+Sans+Pro:400,300,600,700,300italic,400italic,600italic,700italic" rel="stylesheet" type="text/css"> #}
+  {% block title %}
+    <title>Django Import Export Server</title>
+  {% endblock title %}
+  {% load django_bootstrap5 %}
+  {% bootstrap_css %}
+  {% bootstrap_javascript %}
+  <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/solar/bootstrap.min.css" rel="stylesheet">
+  <script src="{% static 'js/htmx/htmx.js' %}" defer></script>
+  <script src="{% static 'js/htmx/ext/debug.js' %}" defer></script>
+  {% django_htmx_script %}
+</head>
+<body>
+<main>
+  {% block content %}
+  {% endblock content %}
+</main>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <div class="home-page">
+    <div class="banner">
+      <div class="container">
+        <h1 class="logo-font">Uploads</h1>
+        <p>Recorded file uploads.</p>
+      </div>
+    </div>
+    <div class="container page">
+      <div class="row">
+        <div class="col-md-9">
+          {% if imports|length == 0 %}
+            <div class="">
+              No imports are here... yet.
+            </div>
+          {% else %}
+            <div>
+              <table class="table table-hover">
+                <thead>
+                <tr>
+                  <th scope="col">Type</th>
+                  <th scope="col">Column heading</th>
+                  <th scope="col">Column heading</th>
+                  <th scope="col">Column heading</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for import in imports %}
+                  <tr class="table-dark">
+                    <th scope="row">Dark</th>
+                    <td>Column content</td>
+                    <td>Column content</td>
+                    <td>Column content</td>
+                  </tr>
+                {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock content %}

@@ -1,3 +1,42 @@
 from django.db import models
+from django.db.models import JSONField
 
-# Create your models here.
+from .core import forms
+
+
+class ValidEmptyJSONField(JSONField):
+    """
+    Overridden to permit valid empty JSON in the Django console.
+    """
+
+    empty_values = [None, "", [], ()]
+
+    def formfield(self, **kwargs):
+        return super().formfield(**{"form_class": forms.ValidEmptyJSONField, **kwargs})
+
+
+class Import(models.Model):
+    """
+    Represents an import request.
+    """
+
+    RECEIVED = 1
+    UPLOADED = 2
+    SUBMITTED = 3
+    PROCESSING = 4
+    COMPLETED = 5
+    FAILED = 6
+    statuses = (
+        (RECEIVED, "Received"),
+        (UPLOADED, "Uploaded"),
+        (SUBMITTED, "Submitted"),
+        (PROCESSING, "Processing"),
+        (COMPLETED, "Completed"),
+        (FAILED, "Failed"),
+    )
+    file = models.FileField(null=True, blank=True)
+    model_name = models.CharField(max_length=64)
+    status = models.PositiveSmallIntegerField(choices=statuses, null=True, blank=True)
+    message = ValidEmptyJSONField(default=dict)
+    created = models.DateTimeField(auto_now_add=True)
+    updated = models.DateTimeField(auto_now=True)

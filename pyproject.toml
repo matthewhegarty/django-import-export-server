@@ -1,27 +1,31 @@
 [build-system]
-requires = ["setuptools>=60", "setuptools-scm>=7.1.0"]
 build-backend = "setuptools.build_meta"
+
+requires = [ "setuptools>=60", "setuptools-scm>=7.1" ]
 
 [project]
 name = "django-import-export-server"
-authors = [
-    {name = "Matthew Hegarty", email = "mrhegarty@gmail.com"},
-]
 description = "Django server."
-keywords = ["django", "import", "export"]
-license = {file = "LICENSE"}
-requires-python = ">=3.9"
 readme = "README.md"
-dynamic = ["version"]
-
-dependencies = [
-    "django-import-export>=4.2.0",
-    "django-tasks>=0.5.0",
+keywords = [ "django", "export", "import" ]
+license = { file = "LICENSE" }
+authors = [
+  { name = "Matthew Hegarty", email = "mrhegarty@gmail.com" },
 ]
+requires-python = ">=3.9"
+classifiers = [
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dynamic = [ "version" ]
 
 [tool.setuptools]
-platforms = ["OS Independent"]
-license-files = ["LICENSE"]
+platforms = [ "OS Independent" ]
+license-files = [ "LICENSE" ]
 
 [tool.setuptools_scm]
 write_to = "server/_version.py"

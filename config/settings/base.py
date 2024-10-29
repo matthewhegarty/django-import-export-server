@@ -2,10 +2,11 @@
 Django settings for server project.
 """
 
+import sys
 from pathlib import Path
 
-# Build paths inside the project like this: BASE_DIR / 'subdir'.
-BASE_DIR = Path(__file__).resolve().parent.parent
+BASE_DIR = Path(__file__).resolve().parent.parent.parent
+sys.path.append(str(BASE_DIR / "server"))
 APPS_DIR = BASE_DIR / "server"
 
 # Quick-start development settings - unsuitable for production
@@ -29,10 +30,12 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "rest_framework",
     "django_bootstrap5",
     "django_htmx",
-    "server.core",
-    "server.users",
+    "core",
+    "users",
+    "importapi",
 ]
 
 MIDDLEWARE = [

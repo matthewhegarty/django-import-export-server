@@ -2,6 +2,60 @@
 
 {% block title %}Upload{% endblock %}
 
+{% block extra_css %}
+  <style>
+    #drop-area {
+      border: 2px dashed #ccc;
+      border-radius: 20px;
+      width: 480px;
+      font-family: sans-serif;
+      margin: 100px auto;
+      padding: 20px;
+    }
+
+    #drop-area.highlight {
+      border-color: purple;
+    }
+
+    p {
+      margin-top: 0;
+    }
+
+    .my-form {
+      margin-bottom: 10px;
+    }
+
+    #gallery {
+      margin-top: 10px;
+    }
+
+    #gallery img {
+      width: 150px;
+      margin-bottom: 10px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 10px;
+      background: #ccc;
+      cursor: pointer;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .button:hover {
+      background: #ddd;
+    }
+
+    #file-elem {
+      display: none;
+    }
+
+  </style>
+{% endblock extra_css %}
+
 {% block body %}
   <div class="home-page">
     <div class="banner">
@@ -11,8 +65,8 @@
         <div id="drop-area">
           <form class="my-form">
             <p>Upload multiple files with the file dialog or by dragging and dropping images onto the dashed region</p>
-            <input type="file" id="fileElem" multiple accept=".xlsx, .xls, .csv" onchange="handleFiles(this.files)">
-            <label class="button" for="fileElem">Select some files</label>
+            <input type="file" id="file-elem" multiple accept=".xlsx, .xls, .csv" onchange="handleFiles(this.files)">
+            <label class="button" for="file-elem">Select files</label>
           </form>
         </div>
 
@@ -105,57 +159,3 @@
     }
   </script>
 {% endblock extra_js %}
-
-{% block extra_css %}
-  <style>
-    #drop-area {
-      border: 2px dashed #ccc;
-      border-radius: 20px;
-      width: 480px;
-      font-family: sans-serif;
-      margin: 100px auto;
-      padding: 20px;
-    }
-
-    #drop-area.highlight {
-      border-color: purple;
-    }
-
-    p {
-      margin-top: 0;
-    }
-
-    .my-form {
-      margin-bottom: 10px;
-    }
-
-    #gallery {
-      margin-top: 10px;
-    }
-
-    #gallery img {
-      width: 150px;
-      margin-bottom: 10px;
-      margin-right: 10px;
-      vertical-align: middle;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 10px;
-      background: #ccc;
-      cursor: pointer;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-    }
-
-    .button:hover {
-      background: #ddd;
-    }
-
-    #fileElem {
-      display: none;
-    }
-
-  </style>
-{% endblock extra_css %}

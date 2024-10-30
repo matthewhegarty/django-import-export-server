@@ -64,7 +64,7 @@
         <p>Recorded file uploads.</p>
         <div id="drop-area">
           <form class="my-form">
-            <p>Upload multiple files with the file dialog or by dragging and dropping images onto the dashed region</p>
+            <p>Upload multiple files with the file dialog or by dragging and dropping files onto the dashed region</p>
             <input type="file" id="file-elem" multiple accept=".xlsx, .xls, .csv" onchange="handleFiles(this.files)">
             <label class="button" for="file-elem">Select files</label>
           </form>
@@ -117,45 +117,57 @@
     let dropArea = document.getElementById('drop-area')
 
     ;['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-      dropArea.addEventListener(eventName, preventDefaults, false)
+      dropArea.addEventListener(eventName, preventDefaults, false);
     })
 
     function preventDefaults(e) {
-      e.preventDefault()
-      e.stopPropagation()
+      e.preventDefault();
+      e.stopPropagation();
     }
 
     ;['dragenter', 'dragover'].forEach(eventName => {
-      dropArea.addEventListener(eventName, highlight, false)
+      dropArea.addEventListener(eventName, highlight, false);
     })
 
     ;['dragleave', 'drop'].forEach(eventName => {
-      dropArea.addEventListener(eventName, unhighlight, false)
+      dropArea.addEventListener(eventName, unhighlight, false);
     })
 
     function highlight(e) {
-      dropArea.classList.add('highlight')
+      dropArea.classList.add('highlight');
     }
 
     function unhighlight(e) {
-      dropArea.classList.remove('highlight')
+      dropArea.classList.remove('highlight');
     }
 
-    dropArea.addEventListener('drop', handleDrop, false)
+    dropArea.addEventListener('drop', handleDrop, false);
 
     function handleFiles(files) {
-      ([...files]).forEach(uploadFile)
+      ([...files]).forEach(uploadFile);
     }
 
     function uploadFile(file) {
-      console.log("uploading file", file)
-    }
+      console.log("uploading file", file);
+      fetch('http://localhost:8000/v1/import/', {
+        method: 'POST',
+        headers: {
+          "Content-Disposition": "attachment; filename=" + file.name + '"',
+          "Content-Type": "text/csv"
+        },
+        body: file
+      }).then(
+        success => console.log(success)
+      ).catch(
+        error => console.log(error)
+      );
+    };
 
     function handleDrop(e) {
-      let dt = e.dataTransfer
-      let files = dt.files
+      let dt = e.dataTransfer;
+      let files = dt.files;
 
-      handleFiles(files)
+      handleFiles(files);
     }
   </script>
 {% endblock extra_js %}

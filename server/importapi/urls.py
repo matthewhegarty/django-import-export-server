@@ -6,7 +6,7 @@ router = routers.SimpleRouter()
 router.register(r"job", JobViewSet, basename="job")
 
 paths = [
-    path("", ImportView.as_view(), name="import"),
+    path("import/", ImportView.as_view(), name="import"),
 ]
 paths += router.urls
 

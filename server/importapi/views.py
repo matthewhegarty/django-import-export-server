@@ -25,7 +25,7 @@ class ImportView(APIView):
         if not file:
             raise exceptions.APIException
 
-        import_qs = Import.objects.all()
+        import_qs = Import.objects.filter(file=file.name)
         if len(import_qs) > 1:
             raise exceptions.APIException(
                 "too many Import entries (filename=%s)", file.name

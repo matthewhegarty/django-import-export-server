@@ -8,3 +8,5 @@
 !importapi
 !users
 !staticfiles
+!requirements.txt
+!manage.py

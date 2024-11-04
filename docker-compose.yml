@@ -7,8 +7,6 @@ services:
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
-      MIGRATOR_DB_USER: ${MIGRATOR_DB_USER}
-      MIGRATOR_DB_PASS: ${MIGRATOR_DB_PASS}
       POSTGRES_HOST_AUTH_METHOD: trust
     image: postgres:13
     restart: "no"
@@ -21,7 +19,7 @@ services:
   server:
     build:
       context: .
-      dockerfile: Dockerfile.local
+      dockerfile: Dockerfile
     image: django-import-export-server/server:latest
     container_name: dies_django_server
     env_file: .env

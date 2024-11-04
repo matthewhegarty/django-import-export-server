@@ -2,7 +2,15 @@
   <tr class="table-dark">
     <td>{{ job.id }}</td>
     <td>{{ job.filename }}</td>
-    <td>{{ job.get_status_display }}</td>
-    <td>{{ log.created|date:"d M Y H:i:s" }}</td>
+    <td>{{ job.created|date:"d M Y H:i:s" }}</td>
+    <td class="job-status">{{ job.get_status_display }}</td>
+    <td>
+      <form hx-post="{% url "submit_job" %}" hx-trigger="submit" hx-target="previous td.job-status">
+        <input type="hidden" name="jobId" value="{{ job.id }}">
+        <button type="submit">
+          Submit
+        </button>
+      </form>
+    </td>
   </tr>
 {% endfor %}

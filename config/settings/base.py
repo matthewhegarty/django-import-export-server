@@ -118,6 +118,7 @@ USE_TZ = True
 
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [APPS_DIR / "static"]
+STATIC_ROOT = "staticfiles"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
@@ -142,7 +143,7 @@ LOGGING = {
             "propagate": False,
             "level": "ERROR",
         },
-        "importapi": {
+        "core": {
             "handlers": ["console"],
             "level": "DEBUG",
             "propagate": False,

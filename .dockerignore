@@ -1,0 +1,10 @@
+*
+!docker/entrypoint.sh
+!docker/wait-for
+!docker/nginx
+!docker/celery/start-celery-worker.sh
+!config
+!server
+!importapi
+!users
+!staticfiles

@@ -10,6 +10,7 @@ dist/
 .coverage*
 *.sw[po]
 .DS_Store
+.env
 .venv/
 
 # IDE support

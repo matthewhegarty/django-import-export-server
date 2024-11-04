@@ -2,6 +2,7 @@
 Django settings for server project.
 """
 
+import os
 import sys
 from pathlib import Path
 
@@ -34,6 +35,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "django_bootstrap5",
     "django_htmx",
+    "django_tasks",
     "core",
     "users",
     "importapi",
@@ -120,12 +122,16 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [APPS_DIR / "static"]
 STATIC_ROOT = "staticfiles"
 
+MEDIA_ROOT = "/home/app/media"
+
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
+
+TASKS = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}
 
 LOGGING = {
     "version": 1,
@@ -161,3 +167,7 @@ LOGGING = {
         },
     },
 }
+
+CELERY_BROKER_URL = os.environ.get("CELERY_BROKER", "")
+CELERY_RESULT_BACKEND = "django-db"
+CELERY_CACHE_BACKEND = "django-cache"

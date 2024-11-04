@@ -1,0 +1,63 @@
+services:
+  db:
+    container_name: dies_postgres_db
+    environment:
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+      MIGRATOR_DB_USER: ${MIGRATOR_DB_USER}
+      MIGRATOR_DB_PASS: ${MIGRATOR_DB_PASS}
+      POSTGRES_HOST_AUTH_METHOD: trust
+    image: postgres:13
+    restart: "no"
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./docker/db/:/docker-entrypoint-initdb.d/
+      - ./local-db-data:/var/lib/postgresql/data
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile.local
+    image: django-import-export-server/server:latest
+    container_name: dies_django_server
+    env_file: .env
+    expose:
+      - 8000
+    volumes:
+      - ./media:/home/app/media
+    depends_on:
+      - db
+    entrypoint: ["wait-for", "-t", "120", "db:5432", "--", "/home/app/server/entrypoint.sh"]
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+  redis:
+    image: redis:7-alpine
+    container_name: dies_redis_server
+    ports:
+      - "6379:6379"
+    depends_on:
+      - server
+
+  celery-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.celery-worker
+    image: django-import-export-server/celery-worker:latest
+    container_name: dies_celery_worker
+    env_file: .env
+    volumes:
+      - ./media:/home/app/media
+    depends_on:
+      - redis
+    entrypoint: ["/home/celery/start-celery-worker.sh"]
+
+volumes:
+  local-db-data:
+    driver: local
+  media:
+    driver: local

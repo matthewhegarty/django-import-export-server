@@ -34,7 +34,9 @@ class Import(models.Model):
         (COMPLETED, "Completed"),
         (FAILED, "Failed"),
     )
-    file = models.FileField(null=True, blank=True)
+    file = models.FileField(null=False, blank=False)
+    # record filename separately as stored `file` may be allocated a temporary name during storage
+    filename = models.CharField(max_length=256, null=False, blank=False)
     model_name = models.CharField(max_length=64)
     status = models.PositiveSmallIntegerField(choices=statuses, null=True, blank=True)
     message = ValidEmptyJSONField(default=dict)

@@ -1,8 +1,8 @@
 {% for job in job_list %}
   <tr class="table-dark">
-    <th scope="row">Dark</th>
-    <td>Column content</td>
-    <td>Column content</td>
-    <td>Column content</td>
+    <td>{{ job.id }}</td>
+    <td>{{ job.filename }}</td>
+    <td>{{ job.get_status_display }}</td>
+    <td>{{ log.created|date:"d M Y H:i:s" }}</td>
   </tr>
 {% endfor %}

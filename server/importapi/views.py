@@ -45,6 +45,7 @@ class ImportView(APIView):
                     logger.debug("creating log instance for file: %s", file.name)
                     import_obj = Import.objects.create(
                         file=file,
+                        filename=file.name,
                         status=Import.UPLOADED,
                     )
                     logger.info("created import instance (imp.id=%s)", import_obj.id)

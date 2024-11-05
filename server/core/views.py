@@ -8,6 +8,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Import
+from .tasks import import_task
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +41,7 @@ class SubmitJobView(APIView):
         if imp.status not in [Import.SUBMITTED]:
             imp.status = Import.SUBMITTED
             imp.save()
+            import_task.enqueue(imp.id)
         else:
             logger.debug(
                 "Not updating Import id='%s': already has status '%s'",

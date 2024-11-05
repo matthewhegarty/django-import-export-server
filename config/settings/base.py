@@ -37,6 +37,7 @@ INSTALLED_APPS = [
     "core",
     "users",
     "importapi",
+    "example",
 ]
 
 MIDDLEWARE = [
@@ -108,13 +109,14 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [APPS_DIR / "static"]
 STATIC_ROOT = "staticfiles"
 
-MEDIA_ROOT = "/home/app/media"
+# MEDIA_ROOT = "/home/app/media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
 
-TASKS = {"default": {"BACKEND": "django_tasks.backends.celery.CeleryBackend"}}
+# TASKS = {"default": {"BACKEND": "django_tasks.backends.celery.CeleryBackend"}}
+TASKS = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}
 
 LOGGING = {
     "version": 1,

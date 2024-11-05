@@ -39,9 +39,9 @@ class SubmitJobView(APIView):
 
         imp = Import.objects.get(id=request.data["jobId"])
         if imp.status not in [Import.SUBMITTED]:
+            import_task.enqueue(imp.id)
             imp.status = Import.SUBMITTED
             imp.save()
-            import_task.enqueue(imp.id)
         else:
             logger.debug(
                 "Not updating Import id='%s': already has status '%s'",

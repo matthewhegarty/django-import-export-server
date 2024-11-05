@@ -1,6 +1,7 @@
 import gzip
 import logging
 
+from core.models import Import
 from django.core.files.storage import default_storage
 from django.db import transaction
 from django.utils import timezone
@@ -8,8 +9,6 @@ from django_tasks import task
 from tablib import Dataset
 
 from example.resources import BookResource
-
-from .models import Import
 
 logger = logging.getLogger(__name__)
 

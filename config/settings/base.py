@@ -10,9 +10,6 @@ BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.append(str(BASE_DIR / "server"))
 APPS_DIR = BASE_DIR / "server"
 
-# Quick-start development settings - unsuitable for production
-# See https://docs.djangoproject.com/en/5.1/howto/deployment/checklist/
-
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-uah462cnm1ltb@i!0*0^drhz04nok4jk#-1fdz6scw*e=yjh@a"
 
@@ -36,6 +33,7 @@ INSTALLED_APPS = [
     "django_bootstrap5",
     "django_htmx",
     "django_tasks",
+    "django_tasks.backends.celery",
     "core",
     "users",
     "importapi",
@@ -72,10 +70,6 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-
-# Database
-# https://docs.djangoproject.com/en/5.1/ref/settings/#databases
-
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
@@ -102,10 +96,6 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-
-# Internationalization
-# https://docs.djangoproject.com/en/5.1/topics/i18n/
-
 LANGUAGE_CODE = "en-gb"
 
 TIME_ZONE = "UTC"
@@ -114,24 +104,17 @@ USE_I18N = True
 
 USE_TZ = True
 
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.1/howto/static-files/
-
 STATIC_URL = "/static/"
 STATICFILES_DIRS = [APPS_DIR / "static"]
 STATIC_ROOT = "staticfiles"
 
 MEDIA_ROOT = "/home/app/media"
 
-# Default primary key field type
-# https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
-
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
 
-TASKS = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}
+TASKS = {"default": {"BACKEND": "django_tasks.backends.celery.CeleryBackend"}}
 
 LOGGING = {
     "version": 1,
@@ -169,5 +152,3 @@ LOGGING = {
 }
 
 CELERY_BROKER_URL = os.environ.get("CELERY_BROKER", "")
-CELERY_RESULT_BACKEND = "django-db"
-CELERY_CACHE_BACKEND = "django-cache"

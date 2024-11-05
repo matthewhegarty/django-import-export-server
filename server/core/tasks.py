@@ -1,10 +1,10 @@
 import logging
 
-from celery import shared_task
+from django_tasks import task
 
 logger = logging.getLogger(__name__)
 
 
-@shared_task()
+@task()
 def say_hello_task(message):
     logger.info(message)

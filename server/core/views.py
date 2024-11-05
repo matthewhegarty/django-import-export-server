@@ -46,5 +46,4 @@ class SubmitJobView(APIView):
                 imp.id,
                 imp.get_status_display(),
             )
-
         return Response(data=imp.get_status_display(), status=status.HTTP_200_OK)

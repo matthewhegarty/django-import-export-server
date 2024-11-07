@@ -13,7 +13,7 @@ from .tasks import import_task
 logger = logging.getLogger(__name__)
 
 
-class Home(ListView):
+class ImportView(ListView):
 
     template_name = "upload.html"
     queryset = Import.objects.order_by("-created")
@@ -30,6 +30,8 @@ class JobTableView(ListAPIView):
 
 
 class SubmitJobView(APIView):
+    """Allows job to be resubmitted"""
+
     # authentication_classes = [SessionAuthentication]
     # permission_classes = [IsAuthenticated]
     allowed_methods = ("POST",)
@@ -39,9 +41,9 @@ class SubmitJobView(APIView):
 
         imp = Import.objects.get(id=request.data["jobId"])
         if imp.status not in [Import.SUBMITTED]:
-            import_task.enqueue(imp.id)
             imp.status = Import.SUBMITTED
             imp.save()
+            import_task.enqueue(imp.id)
         else:
             logger.debug(
                 "Not updating Import id='%s': already has status '%s'",

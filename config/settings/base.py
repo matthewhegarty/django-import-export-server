@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "django_htmx",
     "django_tasks",
     "django_tasks.backends.celery",
+    "import_export",
     "core",
     "users",
     "importapi",

@@ -1,9 +1,26 @@
+from import_export import fields
 from import_export.resources import ModelResource
+from import_export.widgets import ForeignKeyWidget
 
-from example.models import Book
+from example.models import Author, Book
 
 
 class BookResource(ModelResource):
 
+    author = fields.Field(
+        column_name="author",
+        attribute="author",
+        widget=ForeignKeyWidget(Author, field="name"),
+    )
+
     class Meta:
         model = Book
+        fields = ("name", "author")
+        import_id_fields = ("name",)
+
+
+class AuthorResource(ModelResource):
+    class Meta:
+        model = Author
+        fields = ("name",)
+        import_id_fields = ("name",)

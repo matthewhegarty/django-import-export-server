@@ -27,15 +27,19 @@ def import_task(import_id):
         imp.save()
         dataset = _load_dataset(imp)
         import_resource = BookResource()
-        result = import_resource.import_data(
-            dataset,
-            use_transactions=False,
-            collect_failed_rows=True,
-            raise_errors=True,
-            dry_run=True,
-        )
-        imp.message = result.totals
-        imp.status = Import.COMPLETED
+        try:
+            result = import_resource.import_data(
+                dataset,
+                use_transactions=False,
+                collect_failed_rows=True,
+                raise_errors=True,
+                dry_run=False,
+            )
+            imp.message = result.totals
+            imp.status = Import.COMPLETED
+        except Exception as e:
+            logger.exception(str(e))
+            imp.status = Import.FAILED
         imp.save()
 
 

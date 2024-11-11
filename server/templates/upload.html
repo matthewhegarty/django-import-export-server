@@ -5,21 +5,19 @@
 
 {% block extra_css %}
   <style>
-    * {
-      font-family: sans-serif;
-    }
-
     .uploader {
-      border: 1px dashed #666;
+      border: 2px dashed #666;
+      border-radius: 20px;
+      width: 640px;
       padding: 40px;
       cursor: pointer;
-      background-color: #eee;
+      background-color: midnightblue;
       text-align: center;
+      margin: 60px auto;
     }
 
     .uploader.highlight {
-      background-color: #eef;
-      border-color: #00c;
+      border-color: purple;
     }
 
     [role="button"] {
@@ -36,56 +34,6 @@
       background-color: #bbb;
       color: #000;
     }
-
-    #drop-area {
-      border: 2px dashed #ccc;
-      border-radius: 20px;
-      width: 480px;
-      font-family: sans-serif;
-      margin: 100px auto;
-      padding: 20px;
-    }
-
-    #drop-area.highlight {
-      border-color: purple;
-    }
-
-    p {
-      margin-top: 0;
-    }
-
-    .my-form {
-      margin-bottom: 10px;
-    }
-
-    #gallery {
-      margin-top: 10px;
-    }
-
-    #gallery img {
-      width: 150px;
-      margin-bottom: 10px;
-      margin-right: 10px;
-      vertical-align: middle;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 10px;
-      background: #ccc;
-      cursor: pointer;
-      border-radius: 5px;
-      border: 1px solid #ccc;
-    }
-
-    .button:hover {
-      background: #ddd;
-    }
-
-    #file-elem {
-      display: none;
-    }
-
   </style>
 {% endblock extra_css %}
 
@@ -94,16 +42,7 @@
     <div class="banner">
       <div class="container">
         <h1 class="logo-font">Uploads</h1>
-        <p>Recorded file uploads.</p>
-        {# <div id="drop-area"> #}
-        {# <form class="my-form"> #}
-        {# <p>Upload multiple files with the file dialog or by dragging and dropping files onto the dashed region</p> #}
-        {# <input type="file" id="file-elem" multiple accept=".xlsx, .xls, .csv" onchange="handleFiles(this.files)"> #}
-        {# <label class="button" for="file-elem">Select files</label> #}
-        {# </form> #}
-        {# </div> #}
-
-        <div class="uploader"
+        <div id="drop-area" class=""
              script="install Uploader(url:'/v1/import/', accept:'.xlsx, .xls, .csv, .tsv, .json') on upload:success console('uploaded')">
           <div class="space-below gray40"><i class="fa-solid fa-arrow-up-from-bracket fa-8x"></i></div>
           <h2 class="space-below">Drag Files Here to Upload</h2>
@@ -157,81 +96,4 @@
 {% endblock body %}
 
 {% block extra_js %}
-  {# <script> #}
-  {# document.body.addEventListener('htmx:load', function (evt) { #}
-  {#  #}
-  {# }); #}
-  {# document.body.addEventListener("refreshTable", function (evt) { #}
-  {# console.log("refreshTable was triggered!"); #}
-  {# }); #}
-  {# let dropArea = document.getElementById('drop-area') #}
-  {#  #}
-  {# ;['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => { #}
-  {# dropArea.addEventListener(eventName, preventDefaults, false); #}
-  {# }) #}
-  {#  #}
-  {# function preventDefaults(e) { #}
-  {# e.preventDefault(); #}
-  {# e.stopPropagation(); #}
-  {# } #}
-  {#  #}
-  {# ;['dragenter', 'dragover'].forEach(eventName => { #}
-  {# dropArea.addEventListener(eventName, highlight, false); #}
-  {# }) #}
-  {#  #}
-  {# ;['dragleave', 'drop'].forEach(eventName => { #}
-  {# dropArea.addEventListener(eventName, unhighlight, false); #}
-  {# }) #}
-  {#  #}
-  {# function highlight(e) { #}
-  {# dropArea.classList.add('highlight'); #}
-  {# } #}
-  {#  #}
-  {# function unhighlight(e) { #}
-  {# dropArea.classList.remove('highlight'); #}
-  {# } #}
-  {#  #}
-  {# dropArea.addEventListener('drop', handleDrop, false); #}
-  {#  #}
-  {# function handleFiles(files) { #}
-  {# ([...files]).forEach(uploadFile); #}
-  {# } #}
-  {#  #}
-  {# function uploadFile(file) { #}
-  {# console.log("uploading file", file); #}
-  {# /*fetch('http://localhost:8000/v1/import/', { #}
-  {# method: 'POST', #}
-  {# headers: { #}
-  {# "Content-Disposition": "attachment; filename=" + file.name + '"', #}
-  {# "Content-Type": "text/csv" #}
-  {# }, #}
-  {# body: file #}
-  {# }).then( #}
-  {# success => console.log(success) #}
-  {# ).catch( #}
-  {# error => console.log(error) #}
-  {# ); #}
-  {# };*/ #}
-  {# const formData = new FormData(); #}
-  {# formData.append("file", file); #}
-  {# htmx.ajax('POST', '/v1/import/', { #}
-  {# headers: { #}
-  {# "Content-Disposition": "attachment; filename=" + file.name + '"', #}
-  {# "Content-Type": "text/csv" #}
-  {# }, #}
-  {# values: { #}
-  {# files: formData #}
-  {# }, #}
-  {#  #}
-  {# }, '#debug-btn'); #}
-  {# } #}
-  {#  #}
-  {# function handleDrop(e) { #}
-  {# let dt = e.dataTransfer; #}
-  {# let files = dt.files; #}
-  {# handleFiles(files); #}
-  {# } #}
-  {#  #}
-  {#  #}
-  {# </script> #}
 {% endblock extra_js %}

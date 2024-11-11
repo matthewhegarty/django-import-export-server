@@ -14,15 +14,10 @@
     {% bootstrap_javascript %}
     <!-- ========== Css Files ========== -->
     <link href="{% static "css/solar.bootstrap.css" %}" rel="stylesheet">
-    <link href="{% static "css/dataTables.dataTables.css" %}" rel="stylesheet">
-    <link href="{% static "css/dataTables.bootstrap5.css" %}" rel="stylesheet">
     <script src="{% static 'js/htmx/htmx.js' %}" defer></script>
     <script src="{% static 'js/alpine/alpine-3.14.3.js' %}" defer></script>
     <script src="{% static 'js/htmx/ext/debug.js' %}" defer></script>
     <script src="{% static 'js/utils.js' %}" defer></script>
-    <script src="{% static 'js/jQuery/jquery-3.7.1.js' %}"></script>
-    <script src="{% static 'js/dataTables/dataTables-2.1.8.js' %}" defer></script>
-    <script src="{% static 'js/dataTables/dataTables.bootstrap5.js' %}" defer></script>
     {% django_htmx_script %}
     {% block extra_css %}{% endblock %}
   </head>

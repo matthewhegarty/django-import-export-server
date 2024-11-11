@@ -5,25 +5,25 @@ from django.db import transaction
 from django.urls import reverse
 from importapi.serializers import ImportSerializer
 from rest_framework import exceptions, status
-from rest_framework.parsers import FileUploadParser
+from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.viewsets import ReadOnlyModelViewSet
 
 from server.core.tasks import import_task
 
-logger = logging.getLogger("importapi")
+logger = logging.getLogger(__name__)
 
 
 class ImportView(APIView):
-    parser_classes = (FileUploadParser,)
+    parser_classes = (MultiPartParser,)
 
     def post(self, request):
         """
         Handles upload of the file attachment.
         """
         imp = None
-        file = request.FILES.get("file", None)
+        file = request.data.get("file")
         if not file:
             raise exceptions.APIException
 

@@ -12,6 +12,8 @@ dist/
 .DS_Store
 .env
 .venv/
+uploads/
+staticfiles/
 
 # IDE support
 .vscode

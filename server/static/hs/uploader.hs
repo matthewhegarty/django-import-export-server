@@ -10,7 +10,7 @@ init
 		hx-encoding="multipart/form-data"
 		script="on htmx:afterRequest trigger upload:success"
 		hidden="true">
-		<input type="file" id="manual-upload" name="file" accept="${accept}">
+		<input type="file" id="manual-upload" name="files" accept="${accept}" multiple>
 	</form>`
 	at the start of me
 

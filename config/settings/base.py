@@ -135,6 +135,11 @@ LOGGING = {
             "level": "DEBUG",
             "propagate": False,
         },
+        "importapi": {
+            "handlers": ["console"],
+            "level": "DEBUG",
+            "propagate": False,
+        },
         "account": {"handlers": ["console"], "level": "INFO", "propagate": False},
         "django.server": {
             "handlers": ["console"],
@@ -143,7 +148,7 @@ LOGGING = {
         },
         "import_export": {
             "handlers": ["console"],
-            "level": "INFO",
+            "level": "DEBUG",
             "propagate": False,
         },
     },

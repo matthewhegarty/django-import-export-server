@@ -19,10 +19,13 @@ def say_hello_task(message):
 
 
 @task()
-def import_task(import_id):
-    logger.debug("running import task (id='%s')", import_id)
+def import_task(import_id, **kwargs):
+    dry_run = kwargs.get("dry_run", False)
+    logger.info("running import task (id='%s') (dry_run=%s)", import_id, dry_run)
     with transaction.atomic():
-        imp = Import.objects.get(id=import_id)
+        # there's a risk that another process has changed status before we got here
+        # so only load object in SUBMITTED state
+        imp = Import.objects.get(id=import_id, status=Import.SUBMITTED)
         imp.status = Import.PROCESSING
         imp.save()
         dataset = _load_dataset(imp)
@@ -33,7 +36,7 @@ def import_task(import_id):
                 use_transactions=False,
                 collect_failed_rows=True,
                 raise_errors=True,
-                dry_run=False,
+                dry_run=dry_run,
             )
             imp.message = result.totals
             imp.status = Import.COMPLETED

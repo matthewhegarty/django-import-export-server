@@ -24,7 +24,7 @@ class ImportView(APIView):
         Handles upload of the file attachment.
         """
         imp = None
-        file = request.data.getlist("file")
+        file = request.data.get("file")
         if not file:
             raise exceptions.APIException
 
@@ -52,14 +52,25 @@ class ImportView(APIView):
                 )
                 logger.info("created import instance (imp.id=%s)", imp.id)
 
-                try:
-                    imp.status = Import.SUBMITTED
-                    imp.save()
-                    import_task.enqueue(imp.id)
-                except Exception:
-                    logger.exception("failed to enqueue job")
-                    imp.status = Import.FAILED
-                    imp.save()
+                active_imports = (
+                    Import.objects.select_for_update()
+                    .filter(
+                        status__in=[
+                            Import.SUBMITTED,
+                            Import.PROCESSING,
+                            Import.UPLOADED,
+                        ],
+                    )
+                    .order_by("id")
+                )
+                logger.debug("read %s active imports", len(active_imports))
+                # with transaction.atomic():
+                #     try:
+                #         _process_active_imports(active_imports, dry_run=True)
+                #     except Exception:
+                #         logger.exception("failed to enqueue job")
+                #         imp.status = Import.FAILED
+                #         imp.save()
 
         res = Response(status=status.HTTP_202_ACCEPTED)
         loc = reverse("job-detail", kwargs={"pk": imp.id})
@@ -107,20 +118,53 @@ class MultiImportView(APIView):
                     )
                     logger.info("created import instance (imp.id=%s)", imp.id)
 
-                    try:
-                        imp.status = Import.SUBMITTED
-                        imp.save()
-                        import_task.enqueue(imp.id)
-                    except Exception:
-                        logger.exception("failed to enqueue job")
-                        imp.status = Import.FAILED
-                        imp.save()
+                    active_imports = (
+                        Import.objects.select_for_update()
+                        .filter(
+                            status__in=[
+                                Import.SUBMITTED,
+                                Import.PROCESSING,
+                                Import.UPLOADED,
+                            ],
+                        )
+                        .order_by("id")
+                    )
+                    logger.debug("read %s active imports", len(active_imports))
+                    with transaction.atomic():
+                        try:
+                            self._process_active_imports(active_imports, dry_run=True)
+                        except Exception:
+                            logger.exception("failed to enqueue job")
+                            imp.status = Import.FAILED
+                            imp.save()
 
         res = Response(status=status.HTTP_200_OK)
         return trigger_client_event(
             res,
             "refresh-job-table",
         )
+
+    def _process_active_imports(self, imports, dry_run=False):
+        for imp in imports:
+            if imp.status in [
+                Import.SUBMITTED,
+                Import.PROCESSING,
+            ]:
+                logger.warning(
+                    "(%s): Not submitting Import - " "is currently in '%s' state",
+                    imp.id,
+                    imp.get_status_display(),
+                )
+                return
+            if imp.status == Import.UPLOADED:
+                logger.debug("(%s): submitting import job via celery", imp.id)
+                imp.status = Import.SUBMITTED
+                imp.save()
+                import_task.enqueue(imp.id, dry_run=dry_run)
+                logger.debug("(%s): submitted import job via celery", imp.id)
+                # return so that no additional 'uploaded' jobs are submitted
+                return
+            raise exceptions.APIException("invalid state" + imp.get_status_display())
 
 
 class JobViewSet(ReadOnlyModelViewSet):

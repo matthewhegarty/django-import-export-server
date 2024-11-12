@@ -81,7 +81,7 @@
               <tbody
                 hx-get="/job-table/"
                 hx-swap="innerHTML"
-                hx-target="this" hx-trigger="load, every 4000ms, refresh-job-table from:body"
+                hx-target="this" hx-trigger="load, refresh-job-table from:body"
               >
               </tbody>
             </table>
@@ -98,7 +98,7 @@
 {% block extra_js %}
   <script>
     document.body.addEventListener('htmx:load', function (evt) {
-      //htmx.logAll();
+      htmx.logAll();
     });
   </script>
 {% endblock extra_js %}

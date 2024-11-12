@@ -2,7 +2,6 @@ import logging
 
 from core.models import Import
 from django.db import transaction
-from django.urls import reverse
 from django_htmx.http import trigger_client_event
 from importapi.serializers import ImportSerializer
 from rest_framework import exceptions, status
@@ -14,69 +13,6 @@ from rest_framework.viewsets import ReadOnlyModelViewSet
 from server.core.tasks import import_task
 
 logger = logging.getLogger(__name__)
-
-
-class ImportView(APIView):
-    parser_classes = (MultiPartParser,)
-
-    def post(self, request):
-        """
-        Handles upload of the file attachment.
-        """
-        imp = None
-        file = request.data.get("file")
-        if not file:
-            raise exceptions.APIException
-
-        import_qs = Import.objects.filter(file=file.name)
-        if len(import_qs) > 1:
-            raise exceptions.APIException(
-                "too many Import entries (filename=%s)", file.name
-            )
-        if len(import_qs) == 1:
-            # this is a file that we have already processed (either successfully or unsuccessfully),
-            # or it is currently being processed
-            imp = import_qs.first()
-            logger.warning(
-                "duplicate request: log_id=%s has status of '%s'",
-                imp.id,
-                imp.get_status_display(),
-            )
-        else:
-            with transaction.atomic():
-                logger.debug("creating log instance for file: %s", file.name)
-                imp = Import.objects.create(
-                    file=file,
-                    filename=file.name,
-                    status=Import.UPLOADED,
-                )
-                logger.info("created import instance (imp.id=%s)", imp.id)
-
-                active_imports = (
-                    Import.objects.select_for_update()
-                    .filter(
-                        status__in=[
-                            Import.SUBMITTED,
-                            Import.PROCESSING,
-                            Import.UPLOADED,
-                        ],
-                    )
-                    .order_by("id")
-                )
-                logger.debug("read %s active imports", len(active_imports))
-                # with transaction.atomic():
-                #     try:
-                #         _process_active_imports(active_imports, dry_run=True)
-                #     except Exception:
-                #         logger.exception("failed to enqueue job")
-                #         imp.status = Import.FAILED
-                #         imp.save()
-
-        res = Response(status=status.HTTP_202_ACCEPTED)
-        loc = reverse("job-detail", kwargs={"pk": imp.id})
-        logger.debug("location: %s", loc)
-        res["Location"] = loc
-        return res
 
 
 class MultiImportView(APIView):
@@ -144,7 +80,7 @@ class MultiImportView(APIView):
             "refresh-job-table",
         )
 
-    def _process_active_imports(self, imports, dry_run=False):
+    def _process_active_imports(self, imports, dry_run=True):
         for imp in imports:
             if imp.status in [
                 Import.SUBMITTED,

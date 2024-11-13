@@ -28,6 +28,7 @@ COPY docker/entrypoint.sh $APP_HOME/entrypoint.sh
 
 COPY server $APP_HOME/server/
 COPY config $APP_HOME/config/
+COPY example $APP_HOME/example/
 COPY staticfiles $APP_HOME/staticfiles/
 COPY manage.py $APP_HOME/manage.py
 

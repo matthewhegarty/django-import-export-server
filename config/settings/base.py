@@ -111,9 +111,6 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 AUTH_USER_MODEL = "users.User"
 
-# TASKS = {"default": {"BACKEND": "django_tasks.backends.celery.CeleryBackend"}}
-TASKS = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}
-
 LOGGING = {
     "version": 1,
     "filters": {
@@ -155,3 +152,7 @@ LOGGING = {
 }
 
 CELERY_BROKER_URL = os.environ.get("CELERY_BROKER", "")
+if CELERY_BROKER_URL:
+    TASKS = {"default": {"BACKEND": "django_tasks.backends.celery.CeleryBackend"}}
+else:
+    TASKS = {"default": {"BACKEND": "django_tasks.backends.immediate.ImmediateBackend"}}

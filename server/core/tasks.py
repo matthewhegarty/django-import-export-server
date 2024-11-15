@@ -51,6 +51,8 @@ def import_task(import_id, **kwargs):
         imp.completed = timezone.now()
         imp.save()
 
+    _submit_next_job()
+
 
 def _get_invalid_text(invalid_rows):
     t = PrettyTable()
@@ -90,3 +92,7 @@ def _load_dataset(log):
         )
     logger.debug("read %s lines in %s", len(dataset), str(timezone.now() - start))
     return dataset
+
+
+def _submit_next_job():
+    print("Submitting next job")

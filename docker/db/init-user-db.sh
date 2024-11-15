@@ -29,11 +29,6 @@ psql -v ON_ERROR_STOP=1 --dbname "$DB_NAME" <<-EOSQL
     -- the test db will be created
     ALTER ROLE $DB_USER SET SEARCH_PATH TO $SCHEMA, public;
 
-    -- Create an Application User role
-    -- This user must only be allowed to query the application schema
-    CREATE USER $DB_USER WITH PASSWORD '$DB_PASS';
-    ALTER ROLE $DB_USER SET SEARCH_PATH TO $SCHEMA;
-
     -- Create a ROLE which has read / write access to the database
     CREATE ROLE $RW_ROLE;
     GRANT CONNECT ON DATABASE $DB_NAME TO $RW_ROLE;

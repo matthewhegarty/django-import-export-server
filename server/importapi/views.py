@@ -80,7 +80,7 @@ class MultiImportView(APIView):
             "refresh-job-table",
         )
 
-    def _process_active_imports(self, imports, dry_run=True):
+    def _process_active_imports(self, imports, dry_run=False):
         for imp in imports:
             if imp.status in [
                 Import.SUBMITTED,

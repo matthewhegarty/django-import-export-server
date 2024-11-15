@@ -40,6 +40,7 @@ class Import(models.Model):
     model_name = models.CharField(max_length=64)
     status = models.PositiveSmallIntegerField(choices=statuses, null=True, blank=True)
     message = ValidEmptyJSONField(default=dict)
+    extra = models.TextField(null=True, blank=True)
     created = models.DateTimeField(auto_now_add=True)
     updated = models.DateTimeField(auto_now=True)
 

@@ -8,13 +8,13 @@
     <td>{{ job.message.update }}</td>
     <td>{{ job.message.skip }}</td>
     <td>{{ job.message.delete }}</td>
-    <td>{{ job.message.invalid }}</td>
-    <td>{{ job.message.error }}</td>
+    <td class="{% if job.message.invalid > 0 %}table-invalid{% endif %}">{{ job.message.invalid }}</td>
+    <td class="{% if job.message.error > 0 %}table-danger{% endif %}">{{ job.message.error }}</td>
     <td>
       <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit" hx-target="previous td.job-status">
         <input type="hidden" name="jobId" value="{{ job.id }}">
         <button type="submit">
-          Submit
+          Resubmit
         </button>
       </form>
     </td>

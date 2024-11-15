@@ -38,8 +38,22 @@ def import_task(import_id, **kwargs):
                 raise_errors=False,
                 dry_run=dry_run,
             )
+            from prettytable import PrettyTable
+
+            x = PrettyTable()
+            x.field_names = ["Message"]
+            for err_row in result.error_rows:
+                cols = []
+                for col in err_row.errors:
+                    cols.append([repr(col)])
+                x.add_row(cols)
+
             imp.message = result.totals
+            imp.extra = x.get_html_string(
+                attributes={"name": "table", "class": "table-sm"}
+            )
             imp.status = Import.COMPLETED
+
         except Exception as e:
             logger.exception(str(e))
             imp.status = Import.FAILED

@@ -1,16 +1,17 @@
 {% for job in job_list %}
   <tr class="table-dark">
     <td>{{ job.id }}</td>
-    <td class="text-start">{{ job.filename }}</td>
+    <td class="text-start"><a href="{% url 'core:import_detail' job.pk %}">{{ job.filename }}</a></td>
     <td>{{ job.created|date:"d M Y H:i:s" }}</td>
     <td class="job-status">{{ job.get_status_display }}</td>
     <td>{{ job.message.new }}</td>
     <td>{{ job.message.update }}</td>
     <td>{{ job.message.skip }}</td>
+    <td>{{ job.message.delete }}</td>
     <td>{{ job.message.invalid }}</td>
     <td>{{ job.message.error }}</td>
     <td>
-      <form hx-post="{% url "submit_job" %}" hx-trigger="submit" hx-target="previous td.job-status">
+      <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit" hx-target="previous td.job-status">
         <input type="hidden" name="jobId" value="{{ job.id }}">
         <button type="submit">
           Submit

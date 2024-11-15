@@ -35,7 +35,7 @@ def import_task(import_id, **kwargs):
                 dataset,
                 use_transactions=False,
                 collect_failed_rows=True,
-                raise_errors=True,
+                raise_errors=False,
                 dry_run=dry_run,
             )
             imp.message = result.totals

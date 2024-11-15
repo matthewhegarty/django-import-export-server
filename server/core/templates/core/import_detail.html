@@ -1,0 +1,41 @@
+{% extends 'core/base.html' %}
+{% load django_htmx static %}
+
+{% block title %}Import {{ object.pk }}{% endblock %}
+
+{% block extra_css %}
+{% endblock extra_css %}
+
+{% block body %}
+  <!-- / container -->
+  <div class="container page">
+    <div class="row">
+      <div class="col-md-9">
+        <h1>Import</h1>
+        <p>{{ object.pk }}</p>
+        <table id="import-detail" class="table">
+          <tbody>
+            <tr><td>id</td><td>{{ object.id }}</td></tr>
+            <tr><td>name</td><td>{{ object.filename }}</td></tr>
+            <tr><td>created</td><td>{{ object.created }}</td></tr>
+            <tr><td>status</td><td>{{ object.get_status_display }}</td></tr>
+            <tr><td>new</td><td>{{ object.message.new }}</td></tr>
+            <tr><td>updated</td><td>{{ object.message.update }}</td></tr>
+            <tr><td>skipped</td><td>{{ object.message.skip }}</td></tr>
+            <tr><td>deleted</td><td>{{ object.message.delete }}</td></tr>
+            <tr><td>invalid</td><td>{{ object.message.invalid }}</td></tr>
+            <tr><td>error</td><td>{{ object.message.error }}</td></tr>
+          </tbody>
+        </table>
+
+
+        <p><a href="{% url 'core:import_list' %}">Back</a></p>
+      </div>
+    </div>
+  </div>
+  <!-- / container -->
+{% endblock body %}
+
+{% block extra_js %}
+
+{% endblock extra_js %}

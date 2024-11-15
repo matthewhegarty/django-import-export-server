@@ -1,6 +1,7 @@
 import logging
 
-from django.views.generic import ListView
+from django.views.generic import DetailView, ListView
+from django_htmx.http import trigger_client_event
 from rest_framework import status
 from rest_framework.generics import ListAPIView
 from rest_framework.renderers import TemplateHTMLRenderer
@@ -13,11 +14,13 @@ from .tasks import import_task
 logger = logging.getLogger(__name__)
 
 
-class ImportView(ListView):
-
-    template_name = "upload.html"
+class ImportListView(ListView):
     queryset = Import.objects.order_by("-created")
     context_object_name = "imports"
+
+
+class ImportDetailView(DetailView):
+    model = Import
 
 
 class JobTableView(ListAPIView):
@@ -25,7 +28,9 @@ class JobTableView(ListAPIView):
     renderer_classes = [TemplateHTMLRenderer]
 
     def get(self, request, *args, **kwargs):
-        res = Response({"job_list": self.get_queryset()}, template_name="job_list.html")
+        res = Response(
+            {"job_list": self.get_queryset()}, template_name="core/job_list.html"
+        )
         return res
 
 
@@ -40,14 +45,12 @@ class SubmitJobView(APIView):
         logger.debug("received request %s", request.data)
 
         imp = Import.objects.get(id=request.data["jobId"])
-        if imp.status not in [Import.SUBMITTED]:
-            imp.status = Import.SUBMITTED
-            imp.save()
-            import_task.enqueue(imp.id)
-        else:
-            logger.debug(
-                "Not updating Import id='%s': already has status '%s'",
-                imp.id,
-                imp.get_status_display(),
-            )
-        return Response(data=imp.get_status_display(), status=status.HTTP_200_OK)
+        imp.status = Import.SUBMITTED
+        imp.save()
+        import_task.enqueue(imp.id)
+
+        res = Response(status=status.HTTP_200_OK)
+        return trigger_client_event(
+            res,
+            "refresh-job-table",
+        )

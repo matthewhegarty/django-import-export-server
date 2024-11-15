@@ -30,3 +30,8 @@ license-files = [ "LICENSE" ]
 [tool.setuptools_scm]
 write_to = "server/_version.py"
 local_scheme = "no-local-version"
+
+[tool.isort]
+multi_line_output = 3
+include_trailing_comma = "true"
+line_length=88

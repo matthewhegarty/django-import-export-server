@@ -7,7 +7,7 @@
   <style>
     #error-table table {
       border: solid 1px slategray;
-      font-family: 	"Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
+      font-family: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif;
       font-size: small;
     }
   </style>
@@ -33,6 +33,10 @@
             <tr>
               <td>created</td>
               <td>{{ object.created }}</td>
+            </tr>
+            <tr>
+              <td>completed</td>
+              <td>{{ object.completed }}</td>
             </tr>
             <tr>
               <td>status</td>
@@ -67,16 +71,31 @@
       </div>
     </div>
 
-    <div class="row">
-      <div class="col-md-12">
-        <h3>Errors</h3>
-        <div id="error-table">
-          {% autoescape off %}
-            {{ object.extra }}
-          {% endautoescape %}
+    {% if object.message.invalid > 0 %}
+      <div class="row">
+        <div class="col-md-12">
+          <h3>Validation errors</h3>
+          <div id="invalid-table">
+            {% autoescape off %}
+              {{ object.invalid_text }}
+            {% endautoescape %}
+          </div>
         </div>
       </div>
-    </div>
+    {% endif %}
+
+    {% if object.message.error > 0 %}
+      <div class="row">
+        <div class="col-md-12">
+          <h3>Errors</h3>
+          <div id="error-table">
+            {% autoescape off %}
+              {{ object.error_text }}
+            {% endautoescape %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
 
   </div>
   <!-- / container -->

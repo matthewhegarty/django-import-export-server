@@ -15,7 +15,7 @@ class BookResource(ModelResource):
 
     class Meta:
         model = Book
-        fields = ("name", "author")
+        fields = ("name", "author", "published")
         import_id_fields = ("name",)
 
 

@@ -6,6 +6,7 @@ from django.core.files.storage import default_storage
 from django.db import transaction
 from django.utils import timezone
 from django_tasks import task
+from prettytable import PrettyTable
 from tablib import Dataset
 
 from example.resources import BookResource
@@ -38,26 +39,41 @@ def import_task(import_id, **kwargs):
                 raise_errors=False,
                 dry_run=dry_run,
             )
-            from prettytable import PrettyTable
-
-            x = PrettyTable()
-            x.field_names = ["Message"]
-            for err_row in result.error_rows:
-                cols = []
-                for col in err_row.errors:
-                    cols.append([repr(col)])
-                x.add_row(cols)
-
             imp.message = result.totals
-            imp.extra = x.get_html_string(
-                attributes={"name": "table", "class": "table-sm"}
-            )
+            imp.invalid_text = _get_invalid_text(result.invalid_rows)
+            imp.error_text = _get_error_text(result.error_rows)
             imp.status = Import.COMPLETED
 
         except Exception as e:
             logger.exception(str(e))
+            imp.message = str(e)
             imp.status = Import.FAILED
+        imp.completed = timezone.now()
         imp.save()
+
+
+def _get_invalid_text(invalid_rows):
+    t = PrettyTable()
+    t.field_names = ["Message"]
+    for err_row in invalid_rows:
+        cols = []
+        for field, msg in err_row.error.error_dict.items():
+            cols.append([f"{field}: {msg}"])
+        t.add_row(cols)
+
+    return t.get_html_string(attributes={"name": "table", "class": "table-sm"})
+
+
+def _get_error_text(error_rows):
+    t = PrettyTable()
+    t.field_names = ["Message"]
+    for err_row in error_rows:
+        cols = []
+        for col in err_row.errors:
+            cols.append([repr(col)])
+        t.add_row(cols)
+
+    return t.get_html_string(attributes={"name": "table", "class": "table-sm"})
 
 
 def _load_dataset(log):

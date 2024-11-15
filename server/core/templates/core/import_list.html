@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load django_htmx static %}
 
-{% block title %}Upload{% endblock %}
+{% block title %}Imports{% endblock %}
 
 {% block extra_css %}
   <style>
@@ -42,11 +42,11 @@
   <div class="home-page">
     <div class="banner">
       <div class="container">
-        <h1 class="logo-font">Uploads</h1>
+        <h1 class="logo-font">Imports</h1>
         <div id="drop-area" class=""
              script="install Uploader(url:'/v1/multi-import/', accept:'.xlsx, .xls, .csv, .tsv, .json') on upload:success console('uploaded')">
           <div class="space-below gray40"><i class="fa-solid fa-arrow-up-from-bracket fa-8x"></i></div>
-          <h2 class="space-below">Drag files here to upload</h2>
+          <h2 class="space-below">Drag files here to import</h2>
           <label for="manual-upload" role="button">Click to select from your device</label>
         </div>
 
@@ -82,7 +82,7 @@
               <tbody
                 hx-get="/job-table/"
                 hx-swap="innerHTML"
-                hx-target="this" hx-trigger="load, refresh-job-table from:body"
+                hx-target="this" hx-trigger="load, every 400ms, refresh-job-table from:body"
               >
               </tbody>
             </table>

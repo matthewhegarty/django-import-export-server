@@ -29,7 +29,7 @@ class JobTableView(ListAPIView):
 
     def get(self, request, *args, **kwargs):
         res = Response(
-            {"job_list": self.get_queryset()}, template_name="core/job_list.html"
+            {"imports": self.get_queryset()}, template_name="core/job_list.html"
         )
         return res
 
@@ -44,7 +44,7 @@ class SubmitJobView(APIView):
     def post(self, request, *args, **kwargs):
         logger.debug("received request %s", request.data)
 
-        imp = Import.objects.get(id=request.data["jobId"])
+        imp = Import.objects.get(id=request.data["impId"])
         imp.status = Import.SUBMITTED
         imp.save()
         import_task.enqueue(imp.id)

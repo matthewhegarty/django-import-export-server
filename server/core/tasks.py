@@ -9,7 +9,7 @@ from django_tasks import task
 from prettytable import PrettyTable
 from tablib import Dataset
 
-from example.resources import BookResource
+from example.resources import AuthorResource, BookResource
 
 logger = logging.getLogger(__name__)
 
@@ -30,7 +30,7 @@ def import_task(import_id, **kwargs):
         imp.status = Import.PROCESSING
         imp.save()
         dataset = _load_dataset(imp)
-        import_resource = BookResource()
+        import_resource = _get_resource_class(imp.filename)()
         try:
             result = import_resource.import_data(
                 dataset,
@@ -95,14 +95,13 @@ def _load_dataset(log):
 
 
 def _submit_next_job():
-    logger.debug("looking for next job to submit")
-    imp = (
-        Import.objects.select_for_update()
-        .filter(status=Import.SUBMITTED)
-        .order_by("id")
-    ).first()
-    logger.info("read active imports with id=%s", imp.id)
+    logger.debug("looking for next uploaded job to submit")
+    imports = (
+        Import.objects.select_for_update().filter(status=Import.UPLOADED).order_by("id")
+    )
     with transaction.atomic():
+        imp = imports.first()
+        logger.info("read active imports with id=%s", imp.id)
         try:
             logger.debug("(%s): submitting import job via celery", imp.id)
             imp.status = Import.SUBMITTED
@@ -112,3 +111,11 @@ def _submit_next_job():
             logger.exception("failed to enqueue job")
             imp.status = Import.FAILED
             imp.save()
+
+
+def _get_resource_class(filename):
+    if filename.startswith("book"):
+        return BookResource
+    if filename.startswith("author"):
+        return AuthorResource
+    return None

@@ -63,9 +63,9 @@ class BookManager(models.Manager):
 class Book(models.Model):
     objects = BookManager()
 
-    name = models.CharField("Book name", max_length=100)
+    name = models.CharField("Book name", max_length=1024)
     author = models.ForeignKey(Author, blank=True, null=True, on_delete=models.CASCADE)
-    author_email = models.EmailField("Author email", max_length=75, blank=True)
+    author_email = models.EmailField("Author email", max_length=255, blank=True)
     imported = models.BooleanField(default=False)
     published = models.DateField("Published", blank=True, null=True)
     published_time = models.TimeField("Time published", blank=True, null=True)

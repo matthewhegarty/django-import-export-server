@@ -1,39 +1,41 @@
-<thead>
-  <tr>
-    <th scope="col">Id</th>
-    <th scope="col">Name</th>
-    <th scope="col">Created</th>
-    <th scope="col">Status</th>
-    <th scope="col">New</th>
-    <th scope="col">Updated</th>
-    <th scope="col">Skipped</th>
-    <th scope="col">Deleted</th>
-    <th scope="col">Invalid</th>
-    <th scope="col">Error</th>
-    <th scope="col">Action</th>
-  </tr>
-</thead>
-<tbody>
-  {% for job in job_list %}
-    <tr class="table-dark">
-      <td>{{ job.id }}</td>
-      <td class="text-start"><a href="{% url 'core:import_detail' job.pk %}">{{ job.filename }}</a></td>
-      <td>{{ job.created|date:"d M Y H:i:s" }}</td>
-      <td class="job-status">{{ job.get_status_display }}</td>
-      <td>{{ job.message.new }}</td>
-      <td>{{ job.message.update }}</td>
-      <td>{{ job.message.skip }}</td>
-      <td>{{ job.message.delete }}</td>
-      <td class="{% if job.message.invalid > 0 %}table-invalid{% endif %}">{{ job.message.invalid }}</td>
-      <td class="{% if job.message.error > 0 %}table-danger{% endif %}">{{ job.message.error }}</td>
-      <td>
-        <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit" hx-target="previous td.job-status">
-          <input type="hidden" name="jobId" value="{{ job.id }}">
-          <button type="submit">
-            Resubmit
-          </button>
-        </form>
-      </td>
+{% if imports|length > 0 %}
+  <thead>
+    <tr>
+      <th scope="col">Id</th>
+      <th scope="col">Name</th>
+      <th scope="col">Created</th>
+      <th scope="col">Status</th>
+      <th scope="col">New</th>
+      <th scope="col">Updated</th>
+      <th scope="col">Skipped</th>
+      <th scope="col">Deleted</th>
+      <th scope="col">Invalid</th>
+      <th scope="col">Error</th>
+      <th scope="col">Action</th>
     </tr>
-    </tbody>
-  {% endfor %}
+  </thead>
+  <tbody>
+    {% for imp in imports %}
+      <tr class="table-dark">
+        <td>{{ imp.id }}</td>
+        <td class="text-start"><a href="{% url 'core:import_detail' imp.pk %}">{{ imp.filename }}</a></td>
+        <td>{{ imp.created|date:"d M Y H:i:s" }}</td>
+        <td>{{ imp.get_status_display }}</td>
+        <td>{{ imp.message.new }}</td>
+        <td>{{ imp.message.update }}</td>
+        <td>{{ imp.message.skip }}</td>
+        <td>{{ imp.message.delete }}</td>
+        <td class="{% if imp.message.invalid > 0 %}table-invalid{% endif %}">{{ imp.message.invalid }}</td>
+        <td class="{% if imp.message.error > 0 %}table-danger{% endif %}">{{ imp.message.error }}</td>
+        <td>
+          <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit">
+            <input type="hidden" name="impId" value="{{ imp.id }}">
+            <button type="submit">
+              Resubmit
+            </button>
+          </form>
+        </td>
+      </tr>
+      </tbody>
+    {% endfor %}
+{% endif %}

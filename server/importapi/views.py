@@ -68,7 +68,7 @@ class MultiImportView(APIView):
                     logger.debug("read %s active imports", len(active_imports))
                     with transaction.atomic():
                         try:
-                            self._process_active_imports(active_imports, dry_run=True)
+                            self._process_active_imports(active_imports, dry_run=False)
                         except Exception:
                             logger.exception("failed to enqueue job")
                             imp.status = Import.FAILED

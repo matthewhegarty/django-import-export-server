@@ -95,4 +95,20 @@ def _load_dataset(log):
 
 
 def _submit_next_job():
-    print("Submitting next job")
+    logger.debug("looking for next job to submit")
+    imp = (
+        Import.objects.select_for_update()
+        .filter(status=Import.SUBMITTED)
+        .order_by("id")
+    ).first()
+    logger.info("read active imports with id=%s", imp.id)
+    with transaction.atomic():
+        try:
+            logger.debug("(%s): submitting import job via celery", imp.id)
+            imp.status = Import.SUBMITTED
+            imp.save()
+            import_task.enqueue(imp.id)
+        except Exception:
+            logger.exception("failed to enqueue job")
+            imp.status = Import.FAILED
+            imp.save()

@@ -9,5 +9,5 @@
 !users
 !example
 !staticfiles
-!requirements.txt
+!requirements/base.txt
 !manage.py

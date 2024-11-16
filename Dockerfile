@@ -14,7 +14,7 @@ WORKDIR $APP_HOME
 RUN apt-get -q update && apt-get -qy install netcat-traditional make
 
 # copy requirements only so that we can build dependencies
-COPY requirements.txt  $APP_HOME/requirements.txt
+COPY requirements/base.txt  $APP_HOME/requirements.txt
 
 ENV VIRTUAL_ENV=/opt/venv
 RUN python3 -m venv $VIRTUAL_ENV

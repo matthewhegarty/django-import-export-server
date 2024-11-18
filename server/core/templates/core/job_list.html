@@ -11,12 +11,16 @@
       <th scope="col">Deleted</th>
       <th scope="col">Invalid</th>
       <th scope="col">Error</th>
+      <th scope="col">Duration</th>
       <th scope="col">Action</th>
     </tr>
   </thead>
   <tbody>
     {% for imp in imports %}
-      <tr class="table-dark">
+      <tr class="{% if imp.message.error > 0 %}table-danger{% endif %} {% if imp.status == 2 %}table-info{% endif %}
+                 {% if imp.status == 3 %}table-primary{% endif %}
+                 {% if imp.status == 4 %}table-light{% endif %}
+                 {% if imp.status == 5 %}table-success{% endif %}">
         <td>{{ imp.id }}</td>
         <td class="text-start"><a href="{% url 'core:import_detail' imp.pk %}">{{ imp.filename }}</a></td>
         <td>{{ imp.created|date:"d M Y H:i:s" }}</td>
@@ -26,7 +30,8 @@
         <td>{{ imp.message.skip }}</td>
         <td>{{ imp.message.delete }}</td>
         <td class="{% if imp.message.invalid > 0 %}table-invalid{% endif %}">{{ imp.message.invalid }}</td>
-        <td class="{% if imp.message.error > 0 %}table-danger{% endif %}">{{ imp.message.error }}</td>
+        <td>{{ imp.message.error }}</td>
+        <td>{{ imp.duration }}</td>
         <td>
           <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit">
             <input type="hidden" name="impId" value="{{ imp.id }}">

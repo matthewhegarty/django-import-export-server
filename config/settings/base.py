@@ -159,7 +159,7 @@ LOGGING = {
         },
         "import_export": {
             "handlers": ["console"],
-            "level": "INFO",
+            "level": "DEBUG",
             "propagate": False,
         },
     },

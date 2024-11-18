@@ -43,7 +43,9 @@ class Import(models.Model):
     invalid_text = models.TextField(null=True, blank=True)
     error_text = models.TextField(null=True, blank=True)
     created = models.DateTimeField(auto_now_add=True)
+    started = models.DateTimeField(null=True, blank=True)
     completed = models.DateTimeField(null=True, blank=True)
+    duration = models.DurationField(null=True, blank=True)
     updated = models.DateTimeField(auto_now=True)
 
     def __str__(self):

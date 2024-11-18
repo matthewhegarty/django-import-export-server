@@ -15,6 +15,7 @@ dist/
 uploads/
 media/
 staticfiles/
+exports/
 
 # IDE support
 .vscode

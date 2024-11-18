@@ -17,6 +17,8 @@ class BookResource(ModelResource):
         model = Book
         fields = ("name", "author", "published")
         import_id_fields = ("name",)
+        skip_html_diff = True
+        use_bulk = True
 
 
 class AuthorResource(ModelResource):

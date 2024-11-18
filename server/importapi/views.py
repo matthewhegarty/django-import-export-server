@@ -52,7 +52,7 @@ class MultiImportView(APIView):
                         filename=file.name,
                         status=Import.UPLOADED,
                     )
-                    logger.info("created import instance (imp.id=%s)", imp.id)
+                    logger.info("created import instance (id=%s)", imp.id)
 
                     active_imports = (
                         Import.objects.select_for_update()

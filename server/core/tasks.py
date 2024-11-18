@@ -27,11 +27,16 @@ def import_task(import_id, **kwargs):
         # there's a risk that another process has changed status before we got here
         # so only load object in SUBMITTED state
         imp = Import.objects.get(id=import_id, status=Import.SUBMITTED)
+        logger.debug("read import object with id=%s", imp.id)
         imp.status = Import.PROCESSING
+        imp.started = timezone.now()
         imp.save()
         dataset = _load_dataset(imp)
         import_resource = _get_resource_class(imp.filename)()
         try:
+            logger.debug(
+                "%s: starting import (status=%s)", imp.id, imp.get_status_display()
+            )
             result = import_resource.import_data(
                 dataset,
                 use_transactions=False,
@@ -39,16 +44,19 @@ def import_task(import_id, **kwargs):
                 raise_errors=False,
                 dry_run=dry_run,
             )
+            logger.debug(
+                "%s: completed import (status=%s)", imp.id, imp.get_status_display()
+            )
             imp.message = result.totals
             imp.invalid_text = _get_invalid_text(result.invalid_rows)
             imp.error_text = _get_error_text(result.error_rows)
             imp.status = Import.COMPLETED
-
         except Exception as e:
             logger.exception(str(e))
             imp.message = str(e)
             imp.status = Import.FAILED
         imp.completed = timezone.now()
+        imp.duration = imp.completed - imp.started
         imp.save()
 
     _submit_next_job()

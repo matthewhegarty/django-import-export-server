@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 
 class ImportListView(ListView):
-    queryset = Import.objects.order_by("-created")
+    queryset = Import.objects.order_by("created")
     context_object_name = "imports"
 
 
@@ -24,7 +24,7 @@ class ImportDetailView(DetailView):
 
 
 class JobTableView(ListAPIView):
-    queryset = Import.objects.all()
+    queryset = Import.objects.all().order_by("created")
     renderer_classes = [TemplateHTMLRenderer]
 
     def get(self, request, *args, **kwargs):

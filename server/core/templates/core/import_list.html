@@ -35,6 +35,10 @@
       background-color: #bbb;
       color: #000;
     }
+
+    table a {
+      color: white;
+    }
   </style>
 {% endblock extra_css %}
 
@@ -62,13 +66,13 @@
   <!-- / container -->
   <div class="container page">
     <div class="row">
-      <div class="col-md-10">
+      <div class="col-md-12">
         <div>
           <table id="import-table" class="table text-center"
                  hx-get="/job-table/"
                  hx-swap="innerHTML"
                  hx-target="this"
-                 hx-trigger="load, refresh-job-table from:body, every 400ms">
+                 hx-trigger="load, refresh-job-table from:body, every 2000ms">
           </table>
         </div>
       </div>

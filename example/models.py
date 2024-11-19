@@ -1,3 +1,6 @@
+from datetime import date
+
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.utils import timezone
 
@@ -80,6 +83,13 @@ class Book(models.Model):
         Used only by the ForeignKeyWidget using use_natural_foreign_keys.
         """
         return (self.name,) + self.author.natural_key()
+
+    def full_clean(self, exclude=None, validate_unique=True):
+        super().full_clean(exclude, validate_unique)
+
+        # non field specific validation
+        if self.published < date(1800, 1, 1):
+            raise ValidationError("book is out of print")
 
     def __str__(self):
         return self.name

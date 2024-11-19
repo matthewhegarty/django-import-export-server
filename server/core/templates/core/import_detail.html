@@ -1,5 +1,5 @@
 {% extends 'core/base.html' %}
-{% load django_htmx static %}
+{% load core_extras django_htmx static %}
 
 {% block title %}Import {{ object.pk }}{% endblock %}
 
@@ -37,6 +37,10 @@
             <tr>
               <td>completed</td>
               <td>{{ object.completed }}</td>
+            </tr>
+            <tr>
+              <td>duration</td>
+              <td>{{ object.duration|duration }}</td>
             </tr>
             <tr>
               <td>status</td>

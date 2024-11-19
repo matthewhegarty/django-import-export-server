@@ -1,7 +1,11 @@
+import logging
+
 from django.db import models
 from django.db.models import JSONField
 
 from server.core import forms
+
+logger = logging.getLogger(__name__)
 
 
 class ValidEmptyJSONField(JSONField):
@@ -47,6 +51,22 @@ class Import(models.Model):
     completed = models.DateTimeField(null=True, blank=True)
     duration = models.DurationField(null=True, blank=True)
     updated = models.DateTimeField(auto_now=True)
+
+    def save(self, **kwargs):
+        logger.debug("(%s) save(): status='%s'", self.id, self.get_status_display())
+        super().save(**kwargs)
+
+    def is_completed(self):
+        return self.status == Import.COMPLETED
+
+    def is_processing(self):
+        return self.status == Import.PROCESSING
+
+    def is_submitted(self):
+        return self.status == Import.SUBMITTED
+
+    def is_uploaded(self):
+        return self.status == Import.UPLOADED
 
     def __str__(self):
         return self.filename

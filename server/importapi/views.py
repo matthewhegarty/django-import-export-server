@@ -65,8 +65,8 @@ class MultiImportView(APIView):
                         )
                         .order_by("id")
                     )
-                    logger.debug("read %s active imports", len(active_imports))
                     with transaction.atomic():
+                        logger.debug("read %s active imports", len(active_imports))
                         try:
                             self._process_active_imports(active_imports, dry_run=False)
                         except Exception:
@@ -81,6 +81,9 @@ class MultiImportView(APIView):
         )
 
     def _process_active_imports(self, imports, dry_run=False):
+        """
+        In combination with task logic, ensures that only one import is running at a time.
+        """
         for imp in imports:
             if imp.status in [
                 Import.SUBMITTED,

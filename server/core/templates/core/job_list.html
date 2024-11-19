@@ -1,3 +1,4 @@
+{% load core_extras %}
 {% if imports|length > 0 %}
   <thead>
     <tr>
@@ -17,19 +18,16 @@
   </thead>
   <tbody>
     {% for imp in imports %}
-      <tr class="{% if imp.message.error > 0 %}table-danger{% endif %} {% if imp.status == 2 %}table-info{% endif %}
-                 {% if imp.status == 3 %}table-primary{% endif %}
-                 {% if imp.status == 4 %}table-light{% endif %}
-                 {% if imp.status == 5 %}table-success{% endif %}">
+      <tr class="{{ imp|import_row_class }}">
         <td>{{ imp.id }}</td>
         <td class="text-start"><a href="{% url 'core:import_detail' imp.pk %}">{{ imp.filename }}</a></td>
         <td>{{ imp.created|date:"d M Y H:i:s" }}</td>
-        <td>{{ imp.get_status_display }}</td>
+        <td class="" >{{ imp.get_status_display }}</td>
         <td>{{ imp.message.new }}</td>
         <td>{{ imp.message.update }}</td>
         <td>{{ imp.message.skip }}</td>
         <td>{{ imp.message.delete }}</td>
-        <td class="{% if imp.message.invalid > 0 %}table-invalid{% endif %}">{{ imp.message.invalid }}</td>
+        <td class="{% if imp.message.invalid > 0 %}table-danger{% endif %}">{{ imp.message.invalid }}</td>
         <td>{{ imp.message.error }}</td>
         <td>{{ imp.duration }}</td>
         <td>

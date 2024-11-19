@@ -52,7 +52,7 @@ def import_task(import_id, **kwargs):
             imp.error_text = _get_error_text(result.error_rows)
             imp.status = Import.COMPLETED
         except Exception as e:
-            logger.exception(str(e))
+            logger.exception("import failed")
             imp.message = str(e)
             imp.status = Import.FAILED
         imp.completed = timezone.now()
@@ -67,8 +67,10 @@ def _get_invalid_text(invalid_rows):
     t.field_names = ["Message"]
     for err_row in invalid_rows:
         cols = []
+        s = f"row {err_row.number}: "
         for field, msg in err_row.error.error_dict.items():
-            cols.append([f"{field}: {msg}"])
+            s += f"{field}: {msg} ({err_row.values})"
+            cols.append([s])
         t.add_row(cols)
 
     return t.get_html_string(attributes={"name": "table", "class": "table-sm"})
@@ -105,7 +107,9 @@ def _load_dataset(log):
 def _submit_next_job():
     logger.debug("looking for next uploaded job to submit")
     imports = (
-        Import.objects.select_for_update().filter(status=Import.UPLOADED).order_by("id")
+        Import.objects.select_for_update()
+        .filter(status=Import.UPLOADED)
+        .order_by("created")
     )
     with transaction.atomic():
         imp = imports.first()

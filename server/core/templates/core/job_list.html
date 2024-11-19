@@ -22,14 +22,14 @@
         <td>{{ imp.id }}</td>
         <td class="text-start"><a href="{% url 'core:import_detail' imp.pk %}">{{ imp.filename }}</a></td>
         <td>{{ imp.created|date:"d M Y H:i:s" }}</td>
-        <td class="" >{{ imp.get_status_display }}</td>
+        <td>{{ imp.get_status_display }}</td>
         <td>{{ imp.message.new }}</td>
-        <td>{{ imp.message.update }}</td>
+        <td>{{ imp.message.update|default_if_none:"" }}</td>
         <td>{{ imp.message.skip }}</td>
         <td>{{ imp.message.delete }}</td>
         <td class="{% if imp.message.invalid > 0 %}table-danger{% endif %}">{{ imp.message.invalid }}</td>
         <td>{{ imp.message.error }}</td>
-        <td>{{ imp.duration }}</td>
+        <td>{{ imp.duration|default_if_none:"" }}</td>
         <td>
           <form hx-post="{% url "core:submit_job" %}" hx-trigger="submit">
             <input type="hidden" name="impId" value="{{ imp.id }}">

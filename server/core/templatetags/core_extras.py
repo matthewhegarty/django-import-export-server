@@ -14,7 +14,7 @@ def import_row_class(imp):
     if imp.is_submitted():
         return "table-primary"
     if imp.is_processing():
-        return "table-light"
+        return "table-secondary"
     return ""
 
 

@@ -52,10 +52,6 @@ class Import(models.Model):
     duration = models.DurationField(null=True, blank=True)
     updated = models.DateTimeField(auto_now=True)
 
-    def save(self, **kwargs):
-        logger.debug("(%s) save(): status='%s'", self.id, self.get_status_display())
-        super().save(**kwargs)
-
     def is_completed(self):
         return self.status == Import.COMPLETED
 

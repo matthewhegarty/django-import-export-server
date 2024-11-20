@@ -18,6 +18,7 @@ logger = logging.getLogger(__name__)
 class MultiImportView(APIView):
     """Handle multiple files submitted via HTTP upload."""
 
+    authentication_classes = []
     parser_classes = (MultiPartParser,)
 
     def post(self, request):

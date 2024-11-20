@@ -1,11 +1,12 @@
 from import_export import fields
 from import_export.resources import ModelResource
 from import_export.widgets import ForeignKeyWidget
+from import_export_extensions.resources import CeleryModelResource
 
 from example.models import Author, Book
 
 
-class BookResource(ModelResource):
+class BookResource(CeleryModelResource):
 
     author = fields.Field(
         column_name="author",

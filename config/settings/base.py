@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     "django_tasks",
     "django_tasks.backends.celery",
     "import_export",
+    "import_export_extensions",
     "core",
     "users",
     "importapi",

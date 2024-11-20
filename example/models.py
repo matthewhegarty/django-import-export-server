@@ -88,7 +88,7 @@ class Book(models.Model):
         super().full_clean(exclude, validate_unique)
 
         # non field specific validation
-        if self.published < date(1800, 1, 1):
+        if self.published and self.published < date(1800, 1, 1):
             raise ValidationError("book is out of print")
 
     def __str__(self):

@@ -121,6 +121,7 @@ STATIC_URL = "/static/"
 STATICFILES_DIRS = [APPS_DIR / "static"]
 STATIC_ROOT = "staticfiles"
 MEDIA_ROOT = "/home/app/media" if DB_HOST else "uploads"
+MEDIA_URL = "media/"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 

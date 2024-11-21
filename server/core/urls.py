@@ -13,3 +13,9 @@ urlpatterns = [
     path("job-table/", JobTableView.as_view(), name="job_table"),
     path("submit-job/", SubmitJobView.as_view(), name="submit_job"),
 ] + static(base.STATIC_URL, document_root=base.STATIC_ROOT)
+
+if base.DEBUG:
+    urlpatterns += static(
+        base.MEDIA_URL,
+        document_root=base.MEDIA_ROOT,
+    )

@@ -26,13 +26,30 @@ def import_task(import_id, **kwargs):
 
     # there's a risk that another process has changed status before we got here
     # so only load object in SUBMITTED state
-    imp = Import.objects.get(id=import_id, status=Import.SUBMITTED)
-    logger.debug("read import object with id=%s", imp.id)
-    imp.status = Import.PROCESSING
-    imp.started = timezone.now()
-    imp.save()
-    dataset = _load_dataset(imp)
-    import_resource = _get_resource_class(imp.filename)()
+    try:
+        imp = Import.objects.get(id=import_id, status=Import.SUBMITTED)
+        logger.debug("read import object with id=%s", imp.id)
+        imp.status = Import.PROCESSING
+        imp.started = timezone.now()
+        imp.save()
+        dataset = _load_dataset(imp)
+        import_resource = _get_resource_class(imp.filename)()
+    except Exception as e:
+        logger.exception("import failed during initialization")
+        # Try to get the import object to mark it as failed
+        try:
+            imp = Import.objects.get(id=import_id)
+            imp.message = f"Failed during initialization: {str(e)}"
+            imp.status = Import.FAILED
+            imp.completed = timezone.now()
+            if imp.started:
+                imp.duration = imp.completed - imp.started
+            imp.save()
+        except Exception:
+            logger.exception("Could not mark import as failed")
+        _submit_next_job()
+        return
+
     try:
         logger.debug(
             "%s: starting import (status=%s)", imp.id, imp.get_status_display()
@@ -52,9 +69,10 @@ def import_task(import_id, **kwargs):
         imp.error_text = _get_error_text(result.error_rows)
         imp.status = Import.COMPLETED
     except Exception as e:
-        logger.exception("import failed")
+        logger.exception("import failed during processing")
         imp.message = str(e)
         imp.status = Import.FAILED
+
     imp.completed = timezone.now()
     imp.duration = imp.completed - imp.started
     imp.save()

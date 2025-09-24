@@ -1,12 +1,11 @@
 from import_export import fields
 from import_export.resources import ModelResource
 from import_export.widgets import ForeignKeyWidget
-from import_export_extensions.resources import CeleryModelResource
 
 from example.models import Author, Book
 
 
-class BookResource(CeleryModelResource):
+class BookResource(ModelResource):
 
     author = fields.Field(
         column_name="author",
@@ -18,7 +17,7 @@ class BookResource(CeleryModelResource):
         model = Book
         fields = ("name", "author", "published")
         import_id_fields = ("name",)
-        skip_html_diff = True
+        skip_html_diff = False
         use_bulk = True
         clean_model_instances = True
 

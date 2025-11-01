@@ -8,7 +8,7 @@ services:
       DB_USER: ${DB_USER}
       DB_PASS: ${DB_PASS}
       POSTGRES_HOST_AUTH_METHOD: trust
-    image: postgres:13
+    image: postgres:14
     restart: "no"
     ports:
       - 5432:5432

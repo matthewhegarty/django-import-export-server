@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a Django server that wraps django-import-export functionality to provide import/export capabilities via a web interface and REST API. The project uses Django 5.1.2 with Django REST Framework for API endpoints and django-htmx for interactive frontend components.
+This is a Django server that wraps django-import-export functionality to provide import/export capabilities via a web interface and REST API. The project uses Django 5.2 with Django REST Framework for API endpoints and django-htmx for interactive frontend components.
 
 ## Development Setup
 
